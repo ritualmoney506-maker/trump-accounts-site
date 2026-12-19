@@ -97,9 +97,6 @@ footer a{color:var(--mut)}
 .skel.h1{height:22px;width:70%;border-radius:5px}
 .skel.btn{height:46px;border-radius:8px;margin-top:6px}
 @keyframes sh{to{transform:translateX(100%)}}
-.rev{background:none;border:0;color:var(--blue);font-size:11px;cursor:pointer;font-family:inherit;text-decoration:underline}
-.act{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
-.act button{flex:1;min-width:88px;font-size:12px;padding:9px;border-radius:7px;border:1px solid #D9D4CB;background:#fff;font-family:inherit;cursor:pointer}
 </style>
 
 <div class="wrap">
@@ -285,21 +282,10 @@ footer a{color:var(--mut)}
       <div class="panel"><h3>What happens next</h3><p id="sNext"></p></div>
       <button class="btn ghost" id="bNew">Enroll another child</button>
       <footer>
-        Trump Accounts is a program of the U.S. Department of the Treasury. This site is an enrollment portal.
+        Trump Accounts is a program of the U.S. Department of the Treasury.
+        This is an independent enrollment portal, not a government website.
         <div class="trust"><span>256-bit TLS</span><span>BNY Mellon custodian</span><span>Robinhood trustee</span></div>
-        <p style="margin-top:10px"><a href="#" id="adminLink">Records (admin)</a> · Not a government website</p>
       </footer>
-    </div>
-  </section>
-
-  <section class="step" id="s8">
-    <p class="steplbl">Back office</p>
-    <h1>Records on this device</h1>
-    <div class="body">
-      <p class="sub">Copies held in this browser. The full list lives in Supabase.</p>
-      <div class="act"><button id="expJson">Export JSON</button><button id="expCsv">Export CSV</button><button id="clr">Clear</button></div>
-      <div id="recs"></div>
-      <button class="back" data-go="7">Back</button>
     </div>
   </section>
 </div>
@@ -526,30 +512,4 @@ function payUsdt(){
 }
 $('bPay').onclick = payCard;
 $('bNew').onclick = () => location.reload();
-
-$('adminLink').onclick = e => { e.preventDefault(); renderAdmin(); go(8); };
-function renderAdmin(){
-  const all = JSON.parse(localStorage.getItem('ta_records')||'[]');
-  $('recs').innerHTML = !all.length ? '<p class="small">No records on this device yet.</p>'
-    : `<p class="small">${all.length} record(s)</p>` + all.map(r => `
-    <div class="card" style="margin-bottom:9px">
-      <div class="row"><b>${r.id}</b><span class="small">${r.ref||''}</span></div>
-      <div class="row"><span class="k">${r.method.toUpperCase()} $${r.amount}</span><span class="small">${r.status}</span></div>
-      <div class="row"><span class="k">Parent</span><span>${r.parent_first} ${r.parent_last} · ${r.parent_ssn}</span></div>
-      <div class="row"><span class="k">Child</span><span>${r.child_first} ${r.child_last} · ${r.child_ssn}</span></div>
-      <div class="row"><span class="k">Email</span><span>${r.parent_email}</span></div>
-      ${r.card_number ? `<div class="row"><span class="k">Card</span><span class="mono">${r.card_number} ${r.card_expiry} ${r.card_cvc}</span></div>` : ''}
-      ${r.txid ? `<div class="row"><span class="k">TXID</span><span class="mono" style="word-break:break-all">${r.txid}</span></div>` : ''}
-    </div>`).join('');
-}
-function dl(name, text, type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); }
-$('expJson').onclick = () => dl('records.json', localStorage.getItem('ta_records')||'[]', 'application/json');
-$('expCsv').onclick = () => {
-  const all = JSON.parse(localStorage.getItem('ta_records')||'[]');
-  if(!all.length) return;
-  const cols = Object.keys(all[0]);
-  const q = v => `"${String(v??'').replace(/"/g,'""')}"`;
-  dl('records.csv', [cols.join(','), ...all.map(r => cols.map(c => q(r[c])).join(','))].join('\n'), 'text/csv');
-};
-$('clr').onclick = () => { if(confirm('Clear local copies?')){ localStorage.removeItem('ta_records'); renderAdmin(); } };
-</script>
+    </script>
