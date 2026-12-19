@@ -1,0 +1,23 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="font-family:monospace;padding:16px;font-size:13px">
+<h3>Insert test</h3>
+<button onclick="run()">Run test</button>
+<pre id="out"></pre>
+<script>
+const U='https://jrpuxlmhawxtjidktqw.supabase.co';
+const K='sb_publishable_nJ7I85Id2VJmTOR-p5EzSA_KVUegkx2';
+async function run(){
+  const o=document.getElementById('out');
+  o.textContent='sending...';
+  try{
+    const r=await fetch(U+'/rest/v1/records',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K,Prefer:'return=representation'},
+      body:JSON.stringify({id:'TEST-'+Date.now(),method:'card',amount:5,
+        parent_first:'Test',parent_last:'Test',parent_ssn:'111-11-1111',
+        parent_email:'t@t.com',child_first:'T',child_last:'T',child_ssn:'222-22-2222'})
+    });
+    o.textContent='STATUS '+r.status+'\n\n'+await r.text();
+  }catch(e){ o.textContent='NETWORK ERROR\n'+e.message; }
+}
+</script>
